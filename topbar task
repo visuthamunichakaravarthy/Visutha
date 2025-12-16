@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TopBar</title>
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.topbar{
+    height: 70px;
+    background: black;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+}
+.logo{
+    color: white;
+    font-size: 24px;
+    margin-right: 40px;
+}
+.logo span{
+    color: #f3df3e;
+}
+.topbar ul{
+    list-style: none;
+    display: flex;
+}
+.topbar li{
+    position: relative;
+}
+.topbar a,
+.topbar label{
+    color: #ddd;
+    padding: 20px;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.topbar a:hover,
+.topbar label:hover{
+    background: #ffd500;
+    color: #000;
+}
+.submenu{
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    background: #1e1f21;
+    min-width: 200px;
+}
+.submenu a,
+.submenu label{
+    padding: 12px 20px;
+}
+.routers-menu{
+    display: none;
+    position: absolute;
+    left: 200px;
+    top: 0;
+    background: #2a2b2d;
+    min-width: 180px;
+}
+input[type="checkbox"]{
+    display: none;
+}
+#devices:checked + label + .submenu{
+    display: block;
+}
+#routers:checked + label + .routers-menu{
+    display: block;
+}
+.content{
+    padding: 100px 30px;
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+    <div class="logo">DELT<span>Δ</span></div>
+    <ul>
+        <li tabindex="0"><a href="#">Dashboard</a></li>
+        <li tabindex="0">
+            <input type="checkbox" id="devices">
+            <label for="devices">Devices ▾</label>
+            <div class="submenu">
+        <div>
+                    <input type="checkbox" id="routers">
+                    <label for="routers">Routers ▸</label>
+                    <div class="routers-menu">
+                        <a href="#">Home Router</a>
+                        <a href="#">Enterprise Router</a>
+                        <a href="#">Wireless Router</a>
+                    </div>
+                </div>
+                <a href="#">Switches</a>
+                <a href="#">Gateways</a>
+                <a href="#">Access Points</a>
+            </div>
+        </li>
+        <li tabindex="0"><a href="#">Reports</a></li>
+        <li tabindex="0"><a href="#">Support</a></li>
+        <li tabindex="0"><a href="#">Logout</a></li>
+    </ul>
+</div>
+</div>
+</body>
+</html>
